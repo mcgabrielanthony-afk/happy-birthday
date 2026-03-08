@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 350 30% 8%;
+    --foreground: 340 30% 95%;
+
+    --card: 350 25% 12%;
+    --card-foreground: 340 30% 95%;
+
+    --popover: 350 25% 12%;
+    --popover-foreground: 340 30% 95%;
+
+    --primary: 340 80% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 350 40% 18%;
+    --secondary-foreground: 340 30% 90%;
+
+    --muted: 350 20% 15%;
+    --muted-foreground: 340 15% 60%;
+
+    --accent: 20 90% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 350 20% 20%;
+    --input: 350 20% 20%;
+    --ring: 340 80% 55%;
+
+    --radius: 0.75rem;
+
+    --love-pink: 340 80% 65%;
+    --love-rose: 350 75% 50%;
+    --love-gold: 40 90% 60%;
+    --love-warm: 20 70% 50%;
+
+    --gradient-love: linear-gradient(135deg, hsl(340 80% 55%), hsl(350 75% 50%), hsl(20 90% 60%));
+    --gradient-warm: linear-gradient(180deg, hsl(350 30% 8%), hsl(340 40% 12%), hsl(350 30% 8%));
+    --shadow-glow: 0 0 30px hsl(340 80% 55% / 0.3);
+    --shadow-love: 0 10px 40px -10px hsl(340 80% 55% / 0.4);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Lora', serif;
+  }
+}
+
+@layer utilities {
+  .font-script {
+    font-family: 'Dancing Script', cursive;
+  }
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+  .text-gradient-love {
+    background: var(--gradient-love);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-gradient-love {
+    background: var(--gradient-love);
+  }
+  .bg-gradient-warm {
+    background: var(--gradient-warm);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .shadow-love {
+    box-shadow: var(--shadow-love);
+  }
+}
+
+/* Floating hearts animation */
+@keyframes float-heart {
+  0% { transform: translateY(100vh) rotate(0deg) scale(0); opacity: 0; }
+  10% { opacity: 1; transform: translateY(90vh) rotate(20deg) scale(1); }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-10vh) rotate(720deg) scale(0.5); opacity: 0; }
+}
+
+@keyframes pulse-love {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+.animate-float-heart {
+  animation: float-heart linear infinite;
+}
+
+.animate-pulse-love {
+  animation: pulse-love 1.5s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 3s ease-in-out infinite;
+}
